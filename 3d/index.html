@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Flowchart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="flowchart-container">
+        
+        <svg id="arrow-canvas">
+            <path id="arrow-patient-ivr" class="arrow" d="M 180,190 L 320,115" marker-end="url(#arrowhead)"/>
+            <path id="arrow-patient-asha" class="arrow" d="M 180,230 Q 255,320 325,285"  marker-end="url(#arrowhead)"/>
+            <path id="arrow-patient-user" class="arrow" d="M 115,250 L 115,560" marker-end="url(#arrowhead)"/>
+            <path id="arrow-ivr-staff" class="arrow" d="M 430,80 L 540,80" marker-end="url(#arrowhead)"/>
+            <path id="arrow-staff-info" class="arrow" d="M 650,80 L 790,80" marker-end="url(#arrowhead)"/>
+            <path id="arrow-staff-asha" class="arrow" d="M 550,110 Q 440,180 360,250" marker-end="url(#arrowhead)"/>
+            <path id="arrow-info-consultant" class="arrow" d="M 900,80 L 1040,80" marker-end="url(#arrowhead)"/>
+            <path id="arrow-asha-symptom" class="arrow" d="M 430,280 L 790,280" marker-end="url(#arrowhead)"/>
+            <path id="arrow-symptom-appointment" class="arrow" d="M 900,280 L 1040,280" marker-end="url(#arrowhead)"/>
+            <path id="arrow-symptom-pharmacy" class="arrow" d="M 900,310 L 1045,380" marker-end="url(#arrowhead)"/>
+            <path id="arrow-appointment-video" class="arrow" d="M 1150,280 L 1290,180" marker-end="url(#arrowhead)"/>
+            <path id="arrow-appointment-offline" class="arrow" d="M 1150,280 L 1290,380" marker-end="url(#arrowhead)"/>
+            <path id="arrow-video-offline" class="arrow" d="M 1350,550 L 1350,460" marker-end="url(#arrowhead)"/>
+            <path id="arrow-internet-user-reg" class="arrow" d="M 180,590 L 320,590" marker-end="url(#arrowhead)"/>
+            <path id="arrow-reg-ai" class="arrow" d="M 430,580 L 540,580" marker-end="url(#arrowhead)"/>
+            <path id="arrow-ai-pharmacy" class="arrow" d="M 650,580 L 795,680" marker-end="url(#arrowhead)"/>
+            <path id="arrow-ai-appointment" class="arrow" d="M 650,580 L 800,490" marker-end="url(#arrowhead)"/>
+            <path id="arrow-ai-offline" class="arrow" d="M 900,480 Q 1075,300 1290,380" marker-end="url(#arrowhead)"/>
+            
+            <path id="arrow-appointment-video-direct" class="arrow" d="M 900,500 L 1290,595" marker-end="url(#arrowhead)"/>
+
+            <defs>
+                <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" />
+                </marker>
+            </defs>
+            
+            <text class="arrow-text" dy="-5"><textPath href="#arrow-patient-asha" startOffset="50%" text-anchor="middle">Direct Walk-in</textPath></text>
+            <text class="arrow-text" dy="-5"><textPath href="#arrow-staff-asha" startOffset="50%" text-anchor="middle">If mild/moderate</textPath></text>
+            <text class="arrow-text" dy="-5"><textPath href="#arrow-symptom-appointment" startOffset="30%" text-anchor="middle">if severe</textPath></text>
+            <text class="arrow-text" dy="15"><textPath href="#arrow-symptom-pharmacy" startOffset="50%" text-anchor="middle">if moderate/mild</textPath></text>
+            <text class="arrow-text" dy="15"><textPath href="#arrow-appointment-offline" startOffset="50%" text-anchor="middle">Offline Choice</textPath></text>
+            <text class="arrow-text" dy="-5"><textPath href="#arrow-ai-appointment" startOffset="50%" text-anchor="middle">Severe</textPath></text>
+            <text class="arrow-text" dy="15"><textPath href="#arrow-ai-pharmacy" startOffset="50%" text-anchor="middle">Mild</textPath></text>
+            <text class="arrow-text" dy="-5"><textPath href="#arrow-asha-symptom" startOffset="50%" text-anchor="middle">Asha worker</textPath></text>
+            <text class="arrow-text" x="1305" y="500">Referral</text>
+        </svg>
+
+        <div class="node start-node" id="patient" style="top: 160px; left: 50px;">
+            <img src="assets/images/patient.png" alt="Patient">
+            <p>Patient</p>
+        </div>
+        <div class="node start-node" id="internet-user" style="top: 560px; left: 50px;">
+            <img src="assets/images/online_user.png" alt="Internet User">
+            <p>Internet User</p>
+        </div>
+        <div class="node" id="ivr" style="top: 50px; left: 330px;">
+            <img src="assets/images/ivr.png" alt="IVR">
+            <p>IVR</p>
+        </div>
+        <div class="node" id="asha-kendra" style="top: 250px; left: 330px;">
+            <img src="assets/images/asha_worker.png" alt="Asha Kendra">
+            <p>Asha Kendra</p>
+        </div>
+        <div class="node" id="registration" style="top: 550px; left: 330px;">
+            <img src="assets/images/registration.png" alt="Registration">
+            <p>User Registration</p>
+        </div>
+        <div class="node" id="staff" style="top: 50px; left: 550px;">
+            <img src="assets/images/staff.png" alt="Hospital Staff">
+            <p>Hospital Staff</p>
+        </div>
+        <div class="node" id="ai-checker" style="top: 550px; left: 550px;">
+            <img src="assets/images/checker.png" alt="AI Checker">
+            <p>AI Symptom Checker</p>
+        </div>
+        <div class="node" id="info" style="top: 50px; left: 800px;">
+            <img src="assets/images/registration.png" alt="Patient Information">
+            <p>Patient Information</p>
+        </div>
+        <div class="node" id="check-symptom" style="top: 250px; left: 800px;">
+            <img src="assets/images/checker.png" alt="Check Symptom">
+            <p>Check Symptom</p>
+        </div>
+        <div class="node" id="ai-appointment" style="top: 450px; left: 800px;">
+            <img src="assets/images/appointment.png" alt="Appointment">
+            <p>Appointment</p>
+        </div>
+        <div class="node end-node" id="ai-pharmacy" style="top: 650px; left: 800px;">
+            <img src="assets/images/pharmacy.png" alt="Pharmacy">
+            <p>Pharmacy</p>
+        </div>
+        <div class="node end-node" id="consultant" style="top: 50px; left: 1050px;">
+            <img src="assets/images/consultant.png" alt="Doctor Consultant">
+            <p>Doctor Consultant</p>
+        </div>
+        <div class="node" id="symptom-appointment" style="top: 250px; left: 1050px;">
+            <img src="assets/images/appointment.png" alt="Appointment">
+            <p>Appointment</p>
+        </div>
+        <div class="node end-node" id="pharmacy-asha" style="top: 380px; left: 1050px;">
+             <img src="assets/images/pharmacy.png" alt="Pharmacy">
+             <p>Pharmacy</p>
+        </div>
+        <div class="node end-node" id="video-consult-asha" style="top: 150px; left: 1300px;">
+            <img src="assets/images/video_call.png" alt="Video Consult">
+            <p>Video Consult</p>
+        </div>
+        <div class="node end-node" id="offline-visit" style="top: 350px; left: 1300px;">
+            <img src="assets/images/hospital.png" alt="Offline Visit">
+            <p>Offline Hospital Visit</p>
+        </div>
+        <div class="node" id="ai-video" style="top: 550px; left: 1300px;">
+            <img src="assets/images/video_call.png" alt="Video Consultation">
+            <p>Video Consultation</p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="resetButton">Reset Flowchart</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

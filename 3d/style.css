@@ -1,0 +1,192 @@
+/* --- General Styling & New Font --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+#flowchart-container {
+    position: relative;
+    width: 1600px;
+    height: 800px;
+    background-image: linear-gradient(135deg, #ffffff 0%, #eef2f5 100%);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+    padding: 20px;
+    overflow: auto;
+}
+
+h1 {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* --- Enhanced Node Styling --- */
+.node {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-width: 3px; /* Bolder border */
+    border-style: solid;
+    border-color: #1cb0f6;
+    border-radius: 50%;
+    background-color: #85d7ff;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0.9; 
+    transform: scale(0.9);
+    /* Highlight border effect */
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.12), 0 0 0 3px rgba(255, 255, 255, 0.6);
+}
+
+.node:hover {
+    opacity: 1;
+    transform: scale(1.1);
+    /* Stronger highlight on hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2), 0 0 0 4px rgba(255, 255, 255, 1);
+}
+
+.node.active {
+    opacity: 1;
+    border-color: #007bff;
+    background-color: #58ccff;
+    transform: scale(1.1);
+    animation: pulse 1.5s infinite;
+}
+
+.node.visited {
+    opacity: 1;
+    background-color: #89e8b1;
+    border-color: #42c882;
+    border-radius: 15px; /* Visited nodes become SQUARES */
+}
+
+.node.start-node {
+    background-color: #ffde66;
+    border-color: #ffc200;
+    width: 130px;
+    height: 90px;
+    border-radius: 50%; /* Makes it an OVAL */
+}
+
+.node.end-node {
+    background-color: #ff8080;
+    border-color: #ff4d4d;
+    border-radius: 15px; /* Red end nodes are SQUARES */
+}
+
+.node img {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 5px;
+}
+
+/* Enhanced Text Styling */
+.node p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #34495e; /* Softer, more professional text color */
+}
+
+/* --- Enhanced Arrow Styling --- */
+#arrow-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+}
+
+.arrow {
+    stroke: #566573; 
+    stroke-width: 3.5; /* Slightly thicker arrows */
+    fill: none;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+    stroke-dasharray: 6, 4; 
+}
+
+.arrow.visited {
+    stroke: #27ae60; 
+    opacity: 1;
+    stroke-dasharray: none; 
+}
+
+.arrow.active {
+    stroke: #007bff;
+    opacity: 1;
+    stroke-dasharray: none; 
+}
+
+/* Enhanced Arrow Text */
+.arrow-text {
+    font-size: 14px; /* Larger, more readable text */
+    font-weight: 600;
+    fill: #34495e;
+}
+
+#arrowhead polygon {
+    transition: fill 0.3s ease;
+}
+
+/* --- Controls Styling --- */
+.controls {
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    background-image: linear-gradient(45deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.6);
+}
+
+/* --- Keyframe Animations --- */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7), 0 0 0 4px rgba(255, 255, 255, 1); }
+    70% { box-shadow: 0 0 0 20px rgba(0, 123, 255, 0), 0 0 0 4px rgba(255, 255, 255, 1); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0), 0 0 0 4px rgba(255, 255, 255, 1); }
+}
+
+/* Custom colors for specific nodes */
+#asha-kendra,
+#ivr,
+#internet-user {
+    background-color: #89e8b1; 
+    border-color: #42c882;
+    border-radius: 15px;
+    width: 100px;
+    height: 100px;
+}
+
+/* Stop animation on start nodes */
+#patient.active,
+#internet-user.active {
+    animation: none;
+}
